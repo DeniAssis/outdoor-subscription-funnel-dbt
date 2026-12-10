@@ -11,7 +11,7 @@ medallion layout (seeds → staging → marts), a star schema, an incremental fa
 
 ## Architektur (Medaillon)
 
-| ![Überblick](docs/architecture.png) |
+![Überblick](docs/architecture.png) 
 
 
 | Schicht | Inhalt |
