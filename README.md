@@ -11,9 +11,10 @@ medallion layout (seeds → staging → marts), a star schema, an incremental fa
 
 ## Architektur
 
-```
-Seeds (Bronze)  →  Staging (Silver)  →  Marts (Gold)  →  Power BI
-raw_*.csv           stg_*               dim_*, fct_*, kpi_*
+
+| Medaillon Architektur 
+|---|---|
+| ![Überblick](docs/architecture.png) |
 ```
 
 <!-- Hier dein draw.io-Diagramm einfügen: docs/architecture.png -->
