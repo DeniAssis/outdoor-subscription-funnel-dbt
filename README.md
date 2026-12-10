@@ -9,10 +9,8 @@ Alle Daten sind **synthetisch** und frei erfunden. Es besteht kein Bezug zu eine
 *English summary: dbt project (DuckDB) that models a synthetic freemium-subscription funnel with a
 medallion layout (seeds → staging → marts), a star schema, an incremental fact table, automated tests and CI.*
 
-## Architektur
+## Architektur (Medaillon)
 
-
-| Medaillon Architektur |
 | ![Überblick](docs/architecture.png) |
 
 
