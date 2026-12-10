@@ -1,0 +1,120 @@
+version: 2
+
+seeds:
+  - name: raw_users
+    description: "Bronze: synthetische Rohdaten der Nutzer (frei erfunden)."
+  - name: raw_events
+    description: "Bronze: synthetische Funnel-Events (frei erfunden)."
+
+models:
+  - name: stg_users
+    description: "Silver: bereinigte Nutzer."
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+
+  - name: stg_events
+    description: "Silver: typisierte Events."
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+
+  - name: dim_user
+    description: "Gold: 1 Zeile pro Nutzer."
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+      - name: country_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_country')
+                field: country_id
+
+  - name: dim_country
+    columns:
+      - name: country_id
+        data_tests: [unique, not_null]
+
+  - name: dim_plan
+    columns:
+      - name: plan_id
+        data_tests: [unique, not_null]
+
+  - name: dim_platform
+    columns:
+      - name: platform_id
+        data_tests:
+          - unique
+          - not_null
+      - name: platform_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['iOS', 'Android', 'Web']
+
+  - name: dim_funnel
+    columns:
+      - name: funnel_id
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: fct_funnel_events
+    description: >
+      Gold: Faktentabelle, 1 Zeile pro Funnel-Event. Inkrementell geladen.
+      Beziehung zu den Dimensionen: eins zu viele (Dimension zu Fakt), eine Filterrichtung.
+      Mit Datenvertrag (Contract): Spaltennamen und Datentypen sind verbindlich.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: event_id
+        data_type: integer
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_type: integer
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+      - name: funnel_id
+        data_type: integer
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_funnel')
+                field: funnel_id
+      - name: plan_id
+        data_type: integer
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_plan')
+                field: plan_id
+      - name: platform_id
+        data_type: integer
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_platform')
+                field: platform_id
+      - name: event_date
+        data_type: date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: event_timestamp
+        data_type: timestamp
+
+  - name: kpi_funnel_conversion
+    description: "Gold: Nutzer und Konversion pro Funnel-Stufe."
+  - name: kpi_time_to_activation
+    description: "Gold: Median der Tage von Registrierung bis zur ersten Tour, pro Plattform."

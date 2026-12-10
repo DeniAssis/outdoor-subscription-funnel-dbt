@@ -1,0 +1,7 @@
+funnel_id,stage_name,description
+1,visit,Anonymer Besuch
+2,register,Kostenloses Konto erstellt
+3,activation,Erste Tour geplant oder gespeichert
+4,trial,Testabo gestartet
+5,paid,Bezahltes Abo
+6,renewal,Abo verlängert
