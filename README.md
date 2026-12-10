@@ -13,6 +13,10 @@ medallion layout (seeds → staging → marts), a star schema, an incremental fa
 
 ![Überblick](docs/architecture.png) 
 
+## Datenmodell (Sternschema)
+
+![Datenmodell](docs/data-model.png)
+
 
 | Schicht | Inhalt |
 |---|---|
