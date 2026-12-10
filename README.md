@@ -14,9 +14,7 @@ medallion layout (seeds → staging → marts), a star schema, an incremental fa
 
 | Medaillon Architektur |
 | ![Überblick](docs/architecture.png) |
-```
 
-<!-- Hier dein draw.io-Diagramm einfügen: docs/architecture.png -->
 
 | Schicht | Inhalt |
 |---|---|
