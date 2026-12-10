@@ -51,7 +51,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['iOS', 'Android']
+                values: ['iOS', 'Android', 'Web']
 
   - name: dim_funnel
     columns:
