@@ -1,0 +1,23 @@
+name: outdoor_funnel
+version: "1.0.0"
+config-version: 2
+
+profile: outdoor_funnel
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+clean-targets: ["target", "dbt_packages"]
+
+seeds:
+  outdoor_funnel:
+    +column_types:
+      event_timestamp: timestamp
+
+models:
+  outdoor_funnel:
+    staging:
+      +materialized: view     # Silver: bereinigt, noch ohne Geschäftslogik
+    marts:
+      +materialized: table    # Gold: analysefertig (Sternschema und KPIs)

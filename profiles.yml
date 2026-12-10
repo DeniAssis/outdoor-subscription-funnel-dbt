@@ -1,0 +1,14 @@
+# Lokale DuckDB-Dateien, keine Zugangsdaten nötig.
+# dev  = Entwicklung (Standard), prod = "Produktion" mit eigener Datei.
+# Auswahl:  dbt build --profiles-dir . --target prod
+outdoor_funnel:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: outdoor_funnel_dev.duckdb
+      threads: 2
+    prod:
+      type: duckdb
+      path: outdoor_funnel_prod.duckdb
+      threads: 2
