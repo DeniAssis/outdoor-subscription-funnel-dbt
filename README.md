@@ -50,6 +50,14 @@ Einmalig einzurichten: im GitHub-Repo unter *Settings → Pages* als Quelle "Git
 - `kpi_funnel_conversion`: Nutzer pro Stufe, Konversion zur Vorstufe und zum Besuch, Abbruch vor der nächsten Stufe
 - `kpi_time_to_activation`: Median der Tage von Registrierung bis zur ersten Tour, pro Plattform
 
+## Dashboard (Power BI)
+
+![Funnel](docs/dashboard-funnel.png)
+
+![Saisonalität](docs/dashboard-saisonalitaet.png)
+
+![Geografie](docs/dashboard-geografie.png)
+
 ## Lokal ausführen
 
 ```bash
